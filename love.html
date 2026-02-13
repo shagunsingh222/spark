@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(180deg, #ffd6e0, #ff9aa2, #ff6f91);
+}
+
+canvas {
+    display: block;
+}
+.side-image {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 450px;   /* control size */
+    height: auto;   /* keeps image shape */
+    opacity: 0.9;
+}
+/* Tap hint */
+.hint {
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    animation: pulse 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0%,100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+/* Forever button */
+#foreverBtn {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 26px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    background: #b3002d;
+    color: white;
+    cursor: pointer;
+    display: none;
+}
+
+/* Fixed image on right */
+.side-image {
+ right: 20px;
+    bottom: 0px;
+    width: 340px;
+    max-width: 40vw;
+    opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+    .side-image {
+        width: 100px;
+        right: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+<div class="hint">Tap anywhere ✨</div>
+<button id="foreverBtn">Forever ❤️</button>
+
+<!-- Fixed right-side image -->
+<img src="./ududdd-removebg-preview.png" class="side-image" alt="Love image">
+
+<script>
+/* ✏️ CHANGE NAME HERE */
+const name = "My Love";
+
+/* Messages */
+const messages = [
+    "Every day I can't believe how lucky I am",
+    "Among trillions of moments, I found you",
+    "No distance has ever scared my heart",
+    "This distance means nothing when love means everything.",
+    `Happy Valentine’s Day, ${name} ❤️`
+];
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let messageIndex = 0;
+let opacity = 0;
+
+/* Heart colors */
+const heartColors = [
+    { r: 180, g: 0,  b: 45  },  // dark pink
+    { r: 200, g: 50, b: 100 }, // rose
+    { r: 220, g: 20, b: 60  }, // crimson
+    { r: 255, g: 80, b: 130 }  // valentine pink
+];
+
+/* Floating hearts */
+const hearts = [];
+
+function createHeart() {
+    const color = heartColors[messageIndex % heartColors.length];
+    hearts.push({
+        x: Math.random() * canvas.width,
+        y: canvas.height + 30,
+        size: Math.random() * 18 + 14,
+        speed: Math.random() * 0.6 + 0.4,
+        opacity: 1,
+        color
+    });
+}
+
+setInterval(createHeart, 700);
+
+function drawHearts() {
+    hearts.forEach((h, i) => {
+        const gradient = ctx.createLinearGradient(
+            h.x, h.y,
+            h.x, h.y + h.size
+        );
+
+        gradient.addColorStop(
+            0,
+            `rgba(${h.color.r + 40}, ${h.color.g + 20}, ${h.color.b + 20}, ${h.opacity})`
+        );
+        gradient.addColorStop(
+            1,
+            `rgba(${h.color.r}, ${h.color.g}, ${h.color.b}, ${h.opacity})`
+        );
+
+        ctx.font = `${h.size}px serif`;
+        ctx.fillStyle = gradient;
+        ctx.shadowColor = `rgba(${h.color.r}, ${h.color.g}, ${h.color.b}, 0.8)`;
+        ctx.shadowBlur = 12;
+        ctx.fillText("❤", h.x, h.y);
+        ctx.shadowBlur = 0;
+
+        h.y -= h.speed;
+        h.opacity -= 0.002;
+        if (h.opacity <= 0) hearts.splice(i, 1);
+    });
+}
+
+/* Text */
+function drawText(text) {
+    ctx.font = "30px Comic Sans MS";
+    ctx.textAlign = "center";
+    ctx.fillStyle = `rgba(255,255,255,${opacity})`;
+    ctx.shadowColor = "white";
+    ctx.shadowBlur = 8;
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+    ctx.shadowBlur = 0;
+}
+
+/* Animation */
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawHearts();
+    drawText(messages[messageIndex]);
+    if (opacity < 1) opacity += 0.02;
+    requestAnimationFrame(animate);
+}
+
+/* Click control */
+document.addEventListener("click", () => {
+    if (messageIndex < messages.length - 1) {
+        messageIndex++;
+        opacity = 0;
+    } else {
+        document.getElementById("foreverBtn").style.display = "block";
+        document.querySelector(".hint").innerText = "❤️";
+    }
+});
+
+document.getElementById("foreverBtn").onclick = () => {
+    window.location.href = "forever.html";
+};
+
+animate();
+
+/* Resize */
+window.addEventListener("resize", () => {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+});
+</script>
+
+</body>
+</html>
