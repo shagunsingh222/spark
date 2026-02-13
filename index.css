@@ -7,7 +7,7 @@
 body {
     height: 100vh;
     background-color: #ffe6ea;
-    background-image: url("https://i.imgur.com/7bK3h6K.png");
+    
     background-repeat: repeat;
     font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive;
     display: flex;
@@ -141,15 +141,8 @@ footer {
 .hearts span:nth-child(17) { left: 70%; animation-duration: 13s; }
 .hearts span:nth-child(18) { left: 80%; animation-duration: 9s; }
 .hearts span:nth-child(19) { left: 90%; animation-duration: 11s; }
+
 .container {
     position: relative;
     z-index: 2;
-}
-.side-image {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    width: 450px;  
-    height: 300px;   
-    opacity: 0.9;
 }
